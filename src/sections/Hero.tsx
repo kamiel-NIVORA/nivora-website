@@ -10,13 +10,15 @@ const ease = [0.16, 1, 0.3, 1] as const
 const COPY = {
   en: {
     headlineLines: ['Intelligent systems', 'for ambitious companies.'],
-    sub: 'Every company feels the pressure to do more with AI. Nivora builds only what genuinely helps your business, and shows you the value before you commit.',
+    sub: 'Every company feels the pressure to do more with AI. Nivora builds only\nwhat genuinely helps your business, and shows you the value before you commit.',
+    subShort: 'Nivora builds only what genuinely helps you,\nand shows the value before you commit.',
     bookCall: 'Book a call',
     contact: 'Contact us',
   },
   nl: {
     headlineLines: ['Intelligente systemen', 'voor ambitieuze bedrijven.'],
     sub: 'Elk bedrijf voelt de druk om meer te doen met AI. Nivora bouwt wat uw bedrijf echt vooruithelpt,\nen laat u de waarde van een AI-toepassing zien voordat u de investering maakt.',
+    subShort: 'Nivora bouwt wat uw bedrijf echt vooruithelpt,\nen toont de waarde voordat u investeert.',
     bookCall: 'Boek een gesprek',
     contact: 'Neem contact op',
   },
@@ -51,6 +53,16 @@ function MotionOrPlain({
       {children}
     </MotionTag>
   )
+}
+
+/** Een \n in de tekst wordt een regelovergang (per taal instelbaar). */
+function SubLines({ text }: { text: string }) {
+  return text.split('\n').map((line, i) => (
+    <span key={i}>
+      {i > 0 && <br />}
+      {line}
+    </span>
+  ))
 }
 
 const container: Variants = {
@@ -99,7 +111,7 @@ export function Hero({
 } = {}) {
   const { lang } = useLang()
   const base = COPY[lang]
-  const t = { ...base, headlineLines: headlineLines ?? base.headlineLines, sub: sub ?? base.sub }
+  const t = { ...base, headlineLines: headlineLines ?? base.headlineLines }
   return (
     <section id="top" className="relative min-h-[100svh] w-full overflow-hidden">
       {/* Background, lifted onto its own GPU layer (translateZ) so the headline's
@@ -167,19 +179,27 @@ export function Hero({
           })}
         </h1>
 
-        <MotionOrPlain
-          as="p"
-          variants={fadeUp}
-          className="mt-7 max-w-2xl text-[15px] leading-relaxed text-ink-soft/80 lg:text-base"
-        >
-          {/* Een \n in de sub-tekst wordt een regelovergang (per taal instelbaar). */}
-          {t.sub.split('\n').map((line, i) => (
-            <span key={i}>
-              {i > 0 && <br />}
-              {line}
+        {sub ? (
+          <MotionOrPlain
+            as="p"
+            variants={fadeUp}
+            className="mt-7 max-w-2xl text-[15px] leading-relaxed text-ink-soft/80 lg:text-base"
+          >
+            <SubLines text={sub} />
+          </MotionOrPlain>
+        ) : (
+          /* Home: altijd exact twee regels, op elk scherm. Elke regel is nowrap en
+             de lettergrootte schaalt mee met de schermbreedte. Op gsm past de
+             volledige zin niet leesbaar op twee regels, daar staat de korte versie. */
+          <MotionOrPlain as="p" variants={fadeUp} className="mt-7 leading-relaxed whitespace-nowrap text-ink-soft/80">
+            <span className="text-[clamp(11px,3.7vw,16px)] sm:hidden">
+              <SubLines text={base.subShort} />
             </span>
-          ))}
-        </MotionOrPlain>
+            <span className="hidden text-[clamp(12.5px,2vw,16px)] sm:inline">
+              <SubLines text={base.sub} />
+            </span>
+          </MotionOrPlain>
+        )}
 
         <MotionOrPlain
           as="div"

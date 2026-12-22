@@ -465,15 +465,15 @@ function MobileCard() {
 
 /* ── Card 4 · Made for desktop (empty browser-window frame) ─────────────── */
 const getDockApps = (lang: Lang): DockApp[] => [
-  { id: 'finder', name: 'Finder', icon: 'https://cdn.jim-nielsen.com/macos/1024/finder-2021-09-10.png?rf=1024' },
-  { id: 'calculator', name: lang === 'nl' ? 'Rekenmachine' : 'Calculator', icon: 'https://cdn.jim-nielsen.com/macos/1024/calculator-2021-04-29.png?rf=1024' },
-  { id: 'terminal', name: 'Terminal', icon: 'https://cdn.jim-nielsen.com/macos/1024/terminal-2021-06-03.png?rf=1024' },
-  { id: 'notes', name: lang === 'nl' ? 'Notities' : 'Notes', icon: 'https://cdn.jim-nielsen.com/macos/1024/notes-2021-05-25.png?rf=1024' },
+  { id: 'finder', name: 'Finder', icon: '/products/dock/finder.webp' },
+  { id: 'calculator', name: lang === 'nl' ? 'Rekenmachine' : 'Calculator', icon: '/products/dock/calculator.webp' },
+  { id: 'terminal', name: 'Terminal', icon: '/products/dock/terminal.webp' },
+  { id: 'notes', name: lang === 'nl' ? 'Notities' : 'Notes', icon: '/products/dock/notes.webp' },
   { id: 'box', name: lang === 'nl' ? 'Box van Nivora' : 'Box by Nivora', icon: '/products/box-logo.webp' },
   { id: 'voice', name: lang === 'nl' ? 'Voice van Nivora' : 'Voice by Nivora', icon: '/products/voice-logo.webp' },
-  { id: 'safari', name: 'Safari', icon: 'https://cdn.jim-nielsen.com/macos/1024/safari-2021-06-02.png?rf=1024' },
-  { id: 'photos', name: lang === 'nl' ? "Foto's" : 'Photos', icon: 'https://cdn.jim-nielsen.com/macos/1024/photos-2021-05-28.png?rf=1024' },
-  { id: 'music', name: lang === 'nl' ? 'Muziek' : 'Music', icon: 'https://cdn.jim-nielsen.com/macos/1024/music-2021-05-25.png?rf=1024' },
+  { id: 'safari', name: 'Safari', icon: '/products/dock/safari.webp' },
+  { id: 'photos', name: lang === 'nl' ? "Foto's" : 'Photos', icon: '/products/dock/photos.webp' },
+  { id: 'music', name: lang === 'nl' ? 'Muziek' : 'Music', icon: '/products/dock/music.webp' },
 ]
 
 function DesktopCard() {
