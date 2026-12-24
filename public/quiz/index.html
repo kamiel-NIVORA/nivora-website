@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De kerstquiz</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#121110">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="/quiz/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/quiz/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/quiz/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/quiz/quiz.css">
+<script src="/quiz/vragen.js" defer></script>
+<script src="/quiz/stippen.js" defer></script>
+<script src="/quiz/quiz.js" defer></script>
+</head>
+<body class="donker">
+<canvas id="stippen" aria-hidden="true"></canvas>
+
+<div id="stage">
+  <main id="deck" aria-live="polite"></main>
+
+  <nav id="bediening" aria-label="Bediening">
+    <span id="waar" class="mono"></span>
+    <span class="knoppen">
+      <button type="button" class="mono" data-doe="vorige">Vorige</button>
+      <button type="button" class="mono" data-doe="volgende">Volgende</button>
+      <button type="button" class="mono" data-doe="stand">Stand</button>
+      <button type="button" class="mono" data-doe="scherm">Volledig scherm</button>
+    </span>
+  </nav>
+
+  <section id="stand" role="dialog" aria-modal="true" aria-label="Scorebord" hidden>
+    <header>
+      <h2>De stand</h2>
+      <button type="button" class="mono" data-doe="sluit">Sluiten</button>
+    </header>
+    <div id="teams"></div>
+    <footer>
+      <button type="button" class="mono" data-doe="erbij">Team toevoegen</button>
+      <button type="button" class="mono" data-doe="nul">Alles op nul</button>
+    </footer>
+  </section>
+</div>
+
+<div id="lijn" aria-hidden="true"><i></i></div>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#F2F0EB">Zet JavaScript aan om de quiz te openen.</p></noscript>
+</body>
+</html>

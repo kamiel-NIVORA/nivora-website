@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kerstquiz, blad van de quizmaster</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F2F0EB">
+<link rel="icon" href="/quiz/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/quiz/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Instrument Sans"; src: url(/quiz/fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap }
+  @font-face { font-family: "Geist Mono"; src: url(/quiz/fonts/geist-mono.woff2) format("woff2"); font-weight: 400 500; font-display: swap }
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  html { background: #F2F0EB; color: #121110; font: 400 17px/1.4 "Instrument Sans", "Helvetica Neue", Arial, sans-serif; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; scroll-padding-top: 76px }
+  main { max-width: 640px; margin: 0 auto; padding: max(40px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) calc(72px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)) }
+  h1 { font-size: 46px; font-weight: 600; letter-spacing: -.045em; line-height: 1 }
+  .in { margin-top: 14px; color: rgba(18,17,16,.66); max-width: 34ch }
+  nav { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; gap: 4px; margin: 28px 0 0; background: #F2F0EB; border-bottom: 1px solid rgba(18,17,16,.18) }
+  nav a { padding: 17px 0 16px; font-size: 15px; font-weight: 600; letter-spacing: -.01em; color: inherit; text-decoration: none }
+  section { padding-top: 48px }
+  h2 { font-size: 32px; font-weight: 600; letter-spacing: -.04em; line-height: 1.05 }
+  h3 { font: 400 13px/1.4 "Geist Mono", ui-monospace, monospace; color: #8F5F0C; margin: 30px 0 4px }
+  h2 + p { color: rgba(18,17,16,.66); margin-top: 8px }
+  ol, ul { list-style: none; margin-top: 16px }
+  h3 + ul { margin-top: 0 }
+  .vraag { display: grid; grid-template-columns: 34px 1fr; padding: 16px 0 17px; border-top: 1px solid rgba(18,17,16,.18) }
+  .vraag i { font: 400 13px/1.8 "Geist Mono", ui-monospace, monospace; color: #8F5F0C }
+  .vraag b { display: block; font-size: 25px; font-weight: 600; letter-spacing: -.035em; line-height: 1.15; margin-top: 5px }
+  .vraag small { display: block; font-size: 15px; color: rgba(18,17,16,.66); margin-top: 4px }
+  label { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 10px 0; border-top: 1px solid rgba(18,17,16,.18); font-size: 18px; font-weight: 500; letter-spacing: -.012em; line-height: 1.25; cursor: pointer; touch-action: manipulation }
+  input { appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; border: 1.5px solid rgba(18,17,16,.45); border-radius: 50%; transition: background-color .15s, box-shadow .15s }
+  input:checked { background: #C98A1B; border-color: #C98A1B; box-shadow: inset 0 0 0 4px #F2F0EB }
+  input:checked + span { opacity: .42; text-decoration: line-through; text-decoration-thickness: 1px }
+  :focus-visible { outline: 2px solid #C98A1B; outline-offset: 4px }
+  button { font: 600 17px/1 "Instrument Sans", sans-serif; letter-spacing: -.01em; color: inherit; background: none; border: 0; border-bottom: 1.5px solid #C98A1B; padding: 16px 0 10px; margin-top: 44px; cursor: pointer }
+</style>
+</head>
+<body>
+<main>
+  <h1>Blad van de quizmaster</h1>
+  <p class="in">Enkel voor jou. Tik iets aan als het gebruikt of klaargelegd is.</p>
+  <nav aria-label="Onderdelen"><a href="#vragen">Vragen</a><a href="#tekenen">Tekenen</a><a href="#nabootsen">Nabootsen</a><a href="#klaar">Klaarleggen</a></nav>
+  <section id="vragen"><h2>Tien vragen</h2><p>Ronde 4, één punt per juist antwoord.</p><ol id="v"></ol></section>
+  <section id="tekenen"><h2>Woorden om te tekenen</h2><p>Ronde 1, fluister er één in het oor van de tekenaar.</p><ul data-lijst="teken"></ul></section>
+  <section id="nabootsen"><h2>Dingen om na te bootsen</h2><p>Ronde 6, voor elke speler een andere.</p><ul data-lijst="bootsna"></ul></section>
+  <section id="klaar"><h2>Klaarleggen</h2><div id="k"></div></section>
+  <button type="button" id="wis">Alle vinkjes wissen</button>
+</main>
+<script src="/quiz/vragen.js"></script>
+<script>
+(function () {
+  var LIJST = {
+    teken: ['Kerstboom', 'Sneeuwman', 'Rendier', 'Puntzak friet', 'Kerstman in de schouw', 'Fiets', 'Olifant', 'Kasteel', 'Gitaar', 'Spook', 'Piratenschip', 'Kerstkrans', 'Wafel met slagroom', 'Atomium', 'Slee met cadeautjes'],
+    bootsna: ['Een pinguïn', 'De kerstman die vastzit in de schouw', 'Een kat die een muis ziet', 'Iemand die uitglijdt op het ijs', 'Een robot', 'Een baby die leert stappen', 'Een keeper die een penalty stopt', 'Iemand die kerstlichtjes uit de knoop haalt', 'Een dirigent', 'Een wielrenner op een steile helling', 'Een sneeuwman die smelt', 'Een kok die te veel peper gebruikt', 'Een tandarts aan het werk', 'Iemand die een tegenvallend cadeau uitpakt', 'Een olifant', 'Een dj', 'Iemand die in ijskoud water stapt', 'Een fotograaf op een trouwfeest', 'Een buschauffeur', 'Een kip die een ei legt']
+  }
+  var KLAAR = [
+    ['Voor alles', ['Laptop met lader', 'Kabel naar de tv of beamer', 'Geluid aan en getest', 'Iets lekkers voor de winnaars']],
+    ['Ronde 1, blinde kunstenaar', ['Blinddoek of sjaal', 'Grote vellen papier', 'Dikke stiften']],
+    ['Ronde 2, meesterchef', ['Vier ingrediënten voor elke kok', 'Plank, mes en bord voor elke kok', 'Iets om tussen de koks te zetten', 'Vorkjes voor de jury']],
+    ['Ronde 3, lijn lopen', ['Tape of touw voor de lijn', 'Vrije ruimte zonder scherpe hoeken', 'Iets om de afstand te markeren']],
+    ['Ronde 4, kennisvragen', ['Papier en een pen per team']],
+    ['Ronde 5, catwalk', ['Kleren en accessoires om te verkleden', 'Muziek voor de catwalk']],
+    ['Ronde 6, nabootsen', ['Deze lijst op je iPhone']],
+    ['Ronde 7, water in de mond', ['Glazen water', 'Handdoeken', 'Een emmer of grote kom']]
+  ]
+  var SLEUTEL = 'kerstquiz.vinkjes', aan = {}
+  try { aan = JSON.parse(localStorage.getItem(SLEUTEL)) || {} } catch (e) {}
+  function rij(groep) { return function (t) { var id = groep + ':' + t; return '<li><label><input type="checkbox" data-id="' + id + '"' + (aan[id] ? ' checked' : '') + '><span>' + t + '</span></label></li>' } }
+  document.getElementById('v').innerHTML = window.QUIZ_VRAGEN.map(function (v, i) {
+    return '<li class="vraag"><i>' + (i + 1) + '</i><div>' + v.vraag + '<b>' + v.antwoord + '</b>' + (v.extra ? '<small>' + v.extra + '</small>' : '') + '</div></li>'
+  }).join('')
+  Object.keys(LIJST).forEach(function (n) { document.querySelector('[data-lijst=' + n + ']').innerHTML = LIJST[n].map(rij(n)).join('') })
+  document.getElementById('k').innerHTML = KLAAR.map(function (g) { return '<h3>' + g[0] + '</h3><ul>' + g[1].map(rij('klaar:' + g[0])).join('') + '</ul>' }).join('')
+  function bewaar() { try { localStorage.setItem(SLEUTEL, JSON.stringify(aan)) } catch (e) {} }
+  document.addEventListener('change', function (e) { if (e.target.checked) aan[e.target.dataset.id] = 1; else delete aan[e.target.dataset.id]; bewaar() })
+  document.getElementById('wis').addEventListener('click', function () {
+    aan = {}; bewaar()
+    document.querySelectorAll('input:checked').forEach(function (i) { i.checked = false })
+  })
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/quiz/sw.js', { scope: '/quiz' }).catch(function () {})
+})()
+</script>
+</body>
+</html>

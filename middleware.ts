@@ -55,6 +55,9 @@ const DUTCH_COUNTRIES = new Set(['BE', 'NL', 'LU'])
 /* Online visitekaartje, zie public/visitekaartje. */
 const CARD_PATHS = new Set(['/visitekaartje', '/visitekaartje/', '/kamiel', '/kamiel/'])
 
+/* De kerstquiz en het blad van de quizmaster, zie public/quiz. */
+const QUIZ_PATHS = new Set(['/quiz', '/quiz/', '/quiz/leiding', '/quiz/leiding/'])
+
 /* Engelse basispaden naar hun Nederlandse spelling, en omgekeerd. Alleen de
    landingspagina's staan hierin; elke andere route (/about, /services/:slug,
    /blog, ...) deelt één pad in beide talen en blijft dus ongewijzigd. */
@@ -109,6 +112,9 @@ export default function middleware(request: Request) {
      dat pad bestaat niet en de gedrukte QR moet altijd werken. /kamiel was het
      eerste adres en verwijst door (vercel.json). */
   if (CARD_PATHS.has(path)) return
+
+  /* De kerstquiz bestaat enkel in het Nederlands en enkel op dit adres. */
+  if (QUIZ_PATHS.has(path)) return
 
   // Crawlers: laat het opgevraagde pad met rust, in beide talen.
   if (CRAWLER.test(request.headers.get('user-agent') || '')) return
