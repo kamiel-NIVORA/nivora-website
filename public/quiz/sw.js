@@ -2,7 +2,7 @@
    Bereik is enkel /quiz (zie de header in vercel.json), de rest van de site
    merkt hier niets van. Netwerk eerst, anders de bewaarde versie. */
 // verhoog dit nummer bij elke wijziging, dan vernieuwt elk toestel zijn bewaarde versie
-var KAST = 'kerstquiz-2'
+var KAST = 'kerstquiz-3'
 var ALLES = ['/quiz', '/quiz/leiding', '/quiz/quiz.css', '/quiz/vragen.js', '/quiz/stippen.js', '/quiz/quiz.js', '/quiz/icon.svg', '/quiz/fonts/instrument-sans.woff2', '/quiz/fonts/geist-mono.woff2']
 
 self.addEventListener('install', function (e) {
