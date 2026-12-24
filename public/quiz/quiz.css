@@ -66,7 +66,7 @@ h1, h2, .vraag, .antwoord, .winnaar { font-weight: 600; letter-spacing: -.045em;
 .timer { justify-content: space-between }
 .timer .kop { display: flex; justify-content: space-between; align-items: baseline }
 .timer .naam { font-size: 54px; font-weight: 600; letter-spacing: -.035em }
-.klok { font-size: 540px; font-weight: 600; letter-spacing: -.035em; line-height: .8; font-variant-numeric: tabular-nums; margin-left: -.04em; transition: color .4s }
+.klok { font-size: 540px; font-weight: 600; letter-spacing: -.012em; line-height: .8; font-variant-numeric: tabular-nums; margin-left: -.04em; transition: color .4s }
 .klok.bijna { color: var(--goud) }
 .klok.gedaan { color: var(--goud); font-size: 400px; line-height: 1.08 }
 .dia.nu .klok.tik { animation: tik .5s var(--uit) }
@@ -185,13 +185,18 @@ body.stil #bediening .knoppen { opacity: 0 }
 .staand #stand .mono { font-size: 27px }
 .staand #teams { grid-auto-flow: row; grid-auto-columns: auto; grid-auto-rows: minmax(0, 1fr); margin: 24px 0 }
 .staand .team, .staand .team:first-child, .staand .team:last-child { position: relative; display: grid; grid-template: "naam naam" auto "punten knoppen" 1fr / 1fr 320px; padding: 14px 0 !important; border-left: 0; border-top: 1px solid var(--haar); align-items: center }
-.staand .team input { grid-area: naam; font-size: 44px !important; padding-right: 130px }
+.staand .team > div:first-child { grid-area: naam }
+.staand .team input { font-size: 44px !important; width: 100% }
+.staand #teams:not([data-n="2"]) .team input { width: calc(100% - 170px) }
 .staand .team .weg { position: absolute; right: 0; top: 8px; padding: 24px 0 }
 .staand .punten { grid-area: punten; font-size: 270px }
 .staand .plusmin { grid-area: knoppen; border: 1px solid var(--haar) }
 .staand #teams[data-n="3"] .punten { font-size: 190px }
 .staand #teams[data-n="4"] .punten { font-size: 130px }
 .staand #teams[data-n="5"] .punten, .staand #teams[data-n="6"] .punten { font-size: 92px }
+.staand #teams[data-n="5"] .team, .staand #teams[data-n="6"] .team { padding: 6px 0 !important }
+.staand #teams[data-n="5"] .team .weg, .staand #teams[data-n="6"] .team .weg { top: 0; padding: 18px 0 }
+.staand #teams[data-n="5"] .team input, .staand #teams[data-n="6"] .team input { padding: 4px 0; font-size: 38px !important }
 .staand #teams[data-n="3"] .plusmin button { height: 116px }
 .staand #teams[data-n="4"] .plusmin button { height: 96px }
 .staand #teams[data-n="5"] .plusmin button, .staand #teams[data-n="6"] .plusmin button { height: 78px; font-size: 60px }

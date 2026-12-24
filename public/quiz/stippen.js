@@ -61,7 +61,7 @@
   /* Kerstboom: een kegel van stippen die traag ronddraait. */
   function boom(t) {
     var cx = staand ? W / 2 : W - 440, top = staand ? H * 0.09 : H * 0.1
-    var h = staand ? H * 0.5 : H * 0.76, R = h * 0.36, uit = []
+    var h = staand ? H * 0.41 : H * 0.76, R = h * 0.36, uit = []
     for (var i = 0; i < FIGUUR; i++) {
       var f = Math.sqrt((i + 1) / FIGUUR)
       var slinger = i % 4 !== 0
