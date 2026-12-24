@@ -8,7 +8,7 @@
   var rustig = matchMedia('(prefers-reduced-motion: reduce)').matches
 
   var SNEEUW = 260 // stippen die altijd sneeuw blijven
-  var FIGUUR = 760 // stippen die zich tot een figuur schikken
+  var FIGUUR = 900 // stippen die zich tot een figuur schikken
   var N = SNEEUW + FIGUUR
   var W = 1920, H = 1080, schaal = 1, staand = false
   var p = [], vorm = 'sneeuw', doelen = null, loopt = false, vorige = 0, tijd = 0, stopKlok = 0
@@ -26,7 +26,7 @@
     p.push({
       x: gok(0, W), y: gok(0, H), vx: 0, vy: 0,
       val: gok(14, 46), zwaai: gok(0, 6.3), r: gok(1, 2.7), a: gok(0.16, 0.75),
-      k: gok(1.8, 4.6), nu: 0, dr: 0, da: 0
+      k: gok(2.6, 6), nu: 0, dr: 0, da: 0
     })
     p[i].dr = p[i].r; p[i].da = p[i].a
   }
@@ -52,7 +52,7 @@
       if (uit.length <= FIGUUR) break
     }
     var f = hoogte / b
-    var cx = staand ? W / 2 : W - 470, cy = staand ? H * 0.36 : H * 0.47
+    var cx = staand ? W / 2 : W - 400, cy = staand ? H * 0.36 : H * 0.47
     return uit.map(function (q) {
       return { x: cx + (q[0] - b / 2) * f, y: cy + (q[1] - b * 0.51) * f, r: stap * f * 0.29, a: 0.92 }
     })
@@ -60,7 +60,7 @@
 
   /* Kerstboom: een kegel van stippen die traag ronddraait. */
   function boom(t) {
-    var cx = staand ? W / 2 : W - 510, top = staand ? H * 0.09 : H * 0.1
+    var cx = staand ? W / 2 : W - 440, top = staand ? H * 0.09 : H * 0.1
     var h = staand ? H * 0.5 : H * 0.76, R = h * 0.36, uit = []
     for (var i = 0; i < FIGUUR; i++) {
       var f = Math.sqrt((i + 1) / FIGUUR)
@@ -75,7 +75,7 @@
         a: 0.5 + diep * 0.38 + (i % 19 === 0 ? 0.25 * Math.sin(t * 2 + i) : 0)
       })
     }
-    uit[0] = { x: cx, y: top - 16, r: 10, a: 1 }
+    uit[0] = { x: cx, y: top + 6, r: 9, a: 1 }
     return uit
   }
 

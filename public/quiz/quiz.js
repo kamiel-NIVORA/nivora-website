@@ -23,16 +23,16 @@
   var lijst = function (r) { return '<ul>' + r.map(function (t, n) { return '<li><i class="streep" style="--i:' + (n + 1) + '"></i><span class="op" style="--i:' + (n + 2) + ';display:block">' + t + '</span></li>' }).join('') + '</ul>' }
 
   dias.push({
-    klas: 'titel opening', donker: true, vorm: 'boom', waar: 'De kerstquiz',
-    html: '<p class="label mono op">Kerstavond 2026</p><h1>' + regels(['De kerst-', 'quiz']) + '</h1><p class="voet op" style="--i:3"><i class="streep" style="--i:2"></i>Met Kamiel en Lars</p>'
+    klas: 'titel opening', donker: true, vorm: 'boom', waar: '',
+    html: '<p class="label mono op">Kerstavond 2026</p><h1>' + regels(['De', 'kerstquiz']) + '</h1><p class="voet op" style="--i:3"><i class="streep" style="--i:2"></i>Met Kamiel en Lars</p>'
   })
   dias.push({
-    klas: 'uitleg', waar: 'Zo werkt het',
+    klas: 'uitleg', waar: '',
     html: '<h2>' + regels(['Zo werkt het']) + '</h2>' + lijst(['We spelen in teams, zeven rondes lang.', 'Een ronde winnen is drie punten waard, een juiste kennisvraag één.', 'Het team met de meeste punten wint.'])
   })
   RONDES.forEach(function (r, i) {
-    var naam = r.titel.join(' '), waar = 'Ronde ' + (i + 1) + ', ' + naam.toLowerCase()
-    dias.push({ klas: 'titel', donker: true, vorm: 'cijfer' + (i + 1), waar: waar, html: '<p class="label mono op">Ronde ' + (i + 1) + ' van 7</p><h1>' + regels(r.titel) + '</h1>' })
+    var naam = r.titel.join(' '), waar = 'Ronde ' + (i + 1)
+    dias.push({ klas: 'titel', donker: true, vorm: 'cijfer' + (i + 1), waar: '', html: '<p class="label mono op">Ronde ' + (i + 1) + ' van 7</p><h1>' + regels(r.titel) + '</h1>' })
     dias.push({ klas: 'uitleg', waar: waar, html: '<h2>' + regels([naam]) + '</h2>' + lijst(r.uitleg) })
     if (r.timer) dias.push({ klas: 'timer', donker: true, vorm: 'sneeuw', waar: waar, timer: r.timer, html: timerHtml(naam, r.timer) })
     if (r.vragen) window.QUIZ_VRAGEN.forEach(function (v, n) {
@@ -44,7 +44,7 @@
     })
   })
   dias.push({
-    klas: 'einde', donker: true, stappen: 1, vorm: 'bal', vorm2: 'knal', waar: 'Eindstand',
+    klas: 'einde', donker: true, stappen: 1, vorm: 'bal', vorm2: 'knal', waar: '',
     html: '<p class="label mono op">Eindstand</p><h1>' + regels(['En de', 'winnaar is']) + '</h1><div class="slot"><p class="winnaar"></p><ol></ol></div>'
   })
 

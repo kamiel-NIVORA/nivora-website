@@ -48,8 +48,9 @@ h1, h2, .vraag, .antwoord, .winnaar { font-weight: 600; letter-spacing: -.045em;
 /* opening en rondetitel */
 .titel { justify-content: flex-end }
 .titel .label { position: absolute; top: 104px; left: var(--rand) }
-.titel h1 { font-size: 196px }
-.opening h1 { font-size: 264px }
+.titel h1 { font-size: 180px }
+.titel h1, .einde h1 { margin-left: -.035em }
+.opening h1 { font-size: 244px }
 .titel .voet { margin-top: 62px; padding-top: 32px; font-size: 38px; color: var(--zacht); position: relative; width: 1000px; max-width: 100% }
 .streep { position: absolute; left: 0; top: 0; width: 100%; height: 1px; background: var(--haar); transform: scaleX(0); transform-origin: 0 50% }
 .dia.nu .streep { transform: none; transition: transform 1.3s var(--uit) calc(.2s + var(--i, 0) * 90ms) }
@@ -65,12 +66,12 @@ h1, h2, .vraag, .antwoord, .winnaar { font-weight: 600; letter-spacing: -.045em;
 .timer { justify-content: space-between }
 .timer .kop { display: flex; justify-content: space-between; align-items: baseline }
 .timer .naam { font-size: 54px; font-weight: 600; letter-spacing: -.035em }
-.klok { font-size: 500px; font-weight: 600; letter-spacing: -.065em; line-height: .8; font-variant-numeric: tabular-nums; margin-left: -.04em; transition: color .4s }
+.klok { font-size: 540px; font-weight: 600; letter-spacing: -.035em; line-height: .8; font-variant-numeric: tabular-nums; margin-left: -.04em; transition: color .4s }
 .klok.bijna { color: var(--goud) }
-.klok.gedaan { color: var(--goud) }
+.klok.gedaan { color: var(--goud); font-size: 400px; line-height: 1.08 }
 .dia.nu .klok.tik { animation: tik .5s var(--uit) }
 @keyframes tik { from { opacity: .45 } }
-.seconden { display: grid; grid-template-columns: repeat(60, 1fr); row-gap: 12px; width: 100% }
+.seconden { display: grid; grid-template-columns: repeat(60, 12px); justify-content: space-between; row-gap: 12px; width: 100% }
 .seconden i { width: 12px; height: 12px; border-radius: 50%; background: #D9A03A; transition: opacity .6s, transform .6s var(--uit) }
 .seconden i.weg { opacity: .16; transform: scale(.55) }
 .timer .rij { display: flex; gap: 64px; margin-top: 44px }
@@ -84,10 +85,10 @@ h1, h2, .vraag, .antwoord, .winnaar { font-weight: 600; letter-spacing: -.045em;
 .kennis .blok { position: absolute; left: var(--rand); right: var(--rand); bottom: 160px }
 .kennis .antwoord { font-size: 218px; color: var(--papier) }
 .kennis .extra { margin-top: 26px; min-height: 50px; font-size: 40px; color: rgba(242, 240, 235, .66); letter-spacing: -.015em }
-.kennis .blok .m > span { transform: translateY(118%); transition: none }
+.kennis .blok .m > span { transform: translateY(135%); visibility: hidden; transition: none }
 .kennis .extra { opacity: 0 }
 .kennis.open .vraag { transform: scale(.5); opacity: .66 }
-.dia.nu.open .blok .m > span { transform: none; transition: transform 1.1s var(--uit) .3s }
+.dia.nu.open .blok .m > span { transform: none; visibility: visible; transition: transform 1.1s var(--uit) .3s }
 .dia.nu.open .extra { opacity: 1; transition: opacity .8s .8s }
 
 /* eindstand */
@@ -147,6 +148,8 @@ body.stil #bediening .knoppen { opacity: 0 }
 #teams[data-n="4"] .team:first-child, #teams[data-n="5"] .team:first-child, #teams[data-n="6"] .team:first-child { padding-left: 0 }
 #teams[data-n="4"] .team input { font-size: 44px }
 #teams[data-n="5"] .team input, #teams[data-n="6"] .team input { font-size: 34px }
+#teams[data-n="6"] .team { padding-inline: 18px }
+#teams[data-n="6"] .team input { font-size: 30px }
 
 /* ── staand scherm (iPhone rechtop) ────────────────────────────────────── */
 .staand { --rand: 52px }
@@ -154,12 +157,13 @@ body.stil #bediening .knoppen { opacity: 0 }
 .staand .dia .label { font-size: 27px }
 .staand .titel .label, .staand .einde .label { top: 96px }
 .staand .titel h1 { font-size: 108px }
-.staand .opening h1 { font-size: 172px }
+.staand .opening h1 { font-size: 150px }
 .staand .titel .voet { margin-top: 40px; padding-top: 26px; font-size: 34px }
 .staand .uitleg h2 { font-size: 100px }
 .staand .uitleg li { font-size: 48px; padding: 34px 0 36px }
 .staand .klok { font-size: 292px }
-.staand .seconden { grid-template-columns: repeat(30, 1fr); row-gap: 10px }
+.staand .klok.gedaan { font-size: 220px; line-height: 1.062 }
+.staand .seconden { grid-template-columns: repeat(30, 11px); row-gap: 10px }
 .staand .seconden i { width: 11px; height: 11px }
 .staand .timer[data-duur="300"] .seconden { row-gap: 8px }
 .staand .kennis .vraag { font-size: 92px; margin-top: 60px }
