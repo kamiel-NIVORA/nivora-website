@@ -46,6 +46,13 @@
   </section>
 </div>
 
+<form id="blad" role="dialog" aria-modal="true" aria-labelledby="bladkop" autocomplete="off" hidden>
+  <h2 id="bladkop" class="mono"></h2>
+  <label><span id="naamlabel" class="mono"></span><input id="naamveld" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>
+  <label id="spelersrij"><span class="mono">Spelers (mag leeg blijven)</span><input id="spelersveld" type="text" maxlength="80" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>
+  <button type="button" class="mono" data-doe="klaar">Klaar</button>
+</form>
+
 <div id="lijn" aria-hidden="true"><i></i></div>
 <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#F2F0EB">Zet JavaScript aan om de quiz te openen.</p></noscript>
 </body>

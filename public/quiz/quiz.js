@@ -7,6 +7,8 @@
   var veilig = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
   var body = document.body, stage = $('#stage'), deck = $('#deck')
 
+  var POTLOOD = '<svg class="potlood" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/></svg>'
+
   /* ── inhoud ────────────────────────────────────────────────────────────── */
   var RONDES = [
     { titel: ['Blinde', 'kunstenaar'], timer: 60, uitleg: ['Eén iemand tekent geblinddoekt wat wij zeggen.', 'De anderen raden wat het is.', 'Je krijgt één minuut.'] },
@@ -24,7 +26,7 @@
 
   dias.push({
     klas: 'titel opening', donker: true, vorm: 'boom', waar: '',
-    html: '<p class="label mono op">Kerstavond 2026</p><h1>' + regels(['De', 'kerstquiz']) + '</h1><p class="voet op" style="--i:3"><i class="streep" style="--i:2"></i>Met Kamiel en Lars</p>'
+    html: '<p class="label mono op">Kerstavond 2026</p><h1>' + regels(['De', 'kerstquiz']) + '</h1><p class="voet op" style="--i:3"><i class="streep" style="--i:2"></i>Met <button type="button" class="naamknop" data-doe="gasten" aria-label="Namen wijzigen"><span id="gasten"></span>' + POTLOOD + '</button></p>'
   })
   dias.push({
     klas: 'uitleg', waar: '',
@@ -45,7 +47,7 @@
   })
   dias.push({
     klas: 'einde', donker: true, stappen: 1, vorm: 'bal', vorm2: 'knal', waar: '',
-    html: '<p class="label mono op">Eindstand</p><h1>' + regels(['En de', 'winnaar is']) + '</h1><div class="slot"><p class="winnaar"></p><ol></ol></div>'
+    html: '<p class="label mono op">Eindstand</p><h1>' + regels(['En de', 'winnaar is']) + '</h1><div class="slot"><div><p class="winnaar"></p><p class="ploeg"></p></div><ol></ol></div>'
   })
 
   dias.forEach(function (d, n) {
@@ -59,7 +61,11 @@
   })
 
   /* ── maat: het podium vult het hele scherm, wat de verhouding ook is ───── */
+  var breed = 0
   function maat() {
+    // het toetsenbord van een gsm maakt het venster lager, daar mag de dia niet van verspringen
+    if (innerWidth === breed && document.activeElement && document.activeElement.matches('input')) return
+    breed = innerWidth
     var w = innerWidth, h = innerHeight, staand = h > w * 1.05
     var s = staand ? Math.min(w / 780, h / 1200) : Math.min(w / 1920, h / 1080)
     stage.style.width = w / s + 'px'
@@ -194,9 +200,9 @@
   function lees() {
     try {
       var t = JSON.parse(localStorage.getItem(SLEUTEL))
-      if (Array.isArray(t) && t.length >= 2) return t.slice(0, MAX).map(function (x, i) { return { naam: String(x.naam || '').slice(0, 24) || NAMEN[i], punten: Math.max(0, Math.round(+x.punten) || 0) } })
+      if (Array.isArray(t) && t.length >= 2) return t.slice(0, MAX).map(function (x, i) { return { naam: String(x.naam || '').slice(0, 24) || NAMEN[i], spelers: String(x.spelers || '').slice(0, 80), punten: Math.max(0, Math.round(+x.punten) || 0) } })
     } catch (e) {}
-    return NAMEN.slice(0, 2).map(function (n) { return { naam: n, punten: 0 } })
+    return NAMEN.slice(0, 2).map(function (n) { return { naam: n, spelers: '', punten: 0 } })
   }
   var teams = lees()
   function bewaar() {
@@ -207,7 +213,8 @@
   function tekenTeams() {
     teamsEl.dataset.n = teams.length
     teamsEl.innerHTML = teams.map(function (t, i) {
-      return '<div class="team" data-i="' + i + '"><div><input type="text" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Naam van team ' + (i + 1) + '" value="' + veilig(t.naam) + '">' +
+      return '<div class="team" data-i="' + i + '"><div><button type="button" class="naamknop" data-doe="naam" aria-label="' + veilig(t.naam) + ', naam en spelers wijzigen"><span>' + veilig(t.naam) + '</span>' + POTLOOD + '</button>' +
+        (t.spelers ? '<p class="spelers">' + veilig(t.spelers) + '</p>' : '') +
         (teams.length > 2 ? '<button type="button" class="weg mono" data-doe="weg">Weghalen</button>' : '') + '</div>' +
         '<div class="punten" aria-live="polite"></div>' +
         '<div class="plusmin"><button type="button" data-doe="min" aria-label="Een punt minder">−</button><button type="button" data-doe="plus" aria-label="Een punt erbij">+</button></div></div>'
@@ -231,7 +238,7 @@
   }
   function standOpen(ja) {
     if (ja === !bord.hidden) return
-    if (ja) { teams = lees(); tekenTeams() } else if (document.activeElement) document.activeElement.blur()
+    if (ja) { teams = lees(); tekenTeams() }
     bord.hidden = !ja
     deck.inert = $('#bediening').inert = ja
   }
@@ -242,15 +249,66 @@
     knop.classList.add('zeker'); knop.textContent = 'Zeker? Tik nog eens'
     setTimeout(function () { knop.classList.remove('zeker'); knop.textContent = tekst }, 2500)
   }
-  teamsEl.addEventListener('input', function (e) {
-    var el = e.target.closest('.team')
-    teams[el.dataset.i].naam = e.target.value.trim() || NAMEN[el.dataset.i]
-    bewaar()
+
+  /* ── namen wijzigen: één blad bovenaan het scherm, dus altijd boven het
+     toetsenbord. Elke letter wordt meteen bewaard. ─────────────────────── */
+  var GASTEN = 'kerstquiz.gasten', GASTHEREN = 'Kamiel en Lars'
+  var blad = $('#blad'), naamveld = $('#naamveld'), spelersveld = $('#spelersveld'), wie = -1 // -1 is de openingsdia
+  function leesGasten() {
+    var t = ''
+    try { t = localStorage.getItem(GASTEN) || '' } catch (e) {}
+    return t.slice(0, 40) || GASTHEREN
+  }
+  var gasten = leesGasten()
+  function verfGasten() { $('#gasten').textContent = gasten }
+  verfGasten()
+  function bladOpen(i) {
+    var team = teams[i], naam = team ? team.naam : gasten, gewoon = team ? NAMEN[i] : GASTHEREN
+    wie = team ? i : -1
+    $('#bladkop').textContent = team ? 'Team ' + (i + 1) : 'Openingsdia'
+    $('#naamlabel').textContent = team ? 'Teamnaam' : 'Met'
+    naamveld.maxLength = team ? 24 : 40
+    naamveld.value = naam
+    naamveld.placeholder = gewoon
+    $('#spelersrij').hidden = !team
+    spelersveld.value = team ? team.spelers : ''
+    blad.hidden = false
+    deck.inert = $('#bediening').inert = bord.inert = true
+    naamveld.focus({ preventScroll: true })
+    // een standaardnaam typ je zo over, aan een eigen naam schrijf je verder
+    naamveld.setSelectionRange(naam === gewoon || NAMEN.indexOf(naam) >= 0 ? 0 : naam.length, naam.length)
+  }
+  function bladDicht() {
+    if (blad.hidden) return
+    document.activeElement.blur()
+    blad.hidden = true
+    bord.inert = false
+    deck.inert = $('#bediening').inert = !bord.hidden
+    laatsteKlik = Date.now() // een dubbeltik op Klaar mag niet doorklikken op de dia
+    scrollTo(0, 0)
+    setTimeout(maat, 400)
+  }
+  blad.addEventListener('input', function () {
+    var naam = naamveld.value.trim()
+    if (wie < 0) {
+      gasten = naam || GASTHEREN
+      try { localStorage.setItem(GASTEN, gasten) } catch (e) {}
+      verfGasten()
+    } else if (teams[wie]) {
+      teams[wie].naam = naam || NAMEN[wie]
+      teams[wie].spelers = spelersveld.value.trim()
+      bewaar()
+      if (!bord.hidden) tekenTeams()
+    }
   })
-  teamsEl.addEventListener('focusout', function (e) {
-    if (e.target.matches('input')) e.target.value = teams[e.target.closest('.team').dataset.i].naam
+  blad.addEventListener('submit', function (e) { e.preventDefault(); bladDicht() })
+  // schuift een iPhone het beeld toch op, dan schuift het blad mee
+  if (window.visualViewport) ['resize', 'scroll'].forEach(function (n) {
+    visualViewport.addEventListener(n, function () { blad.style.top = visualViewport.offsetTop + 'px' })
   })
+
   addEventListener('storage', function (e) {
+    if (e.key === GASTEN) { gasten = leesGasten(); verfGasten() }
     if (e.key !== SLEUTEL) return
     teams = lees()
     if (!bord.hidden) tekenTeams()
@@ -265,9 +323,11 @@
     var w = $('.winnaar', el)
     w.textContent = naam
     w.classList.toggle('lang', naam.length > 14)
+    var solo = hoogst > 0 && eerst.length === 1 ? eerst[0] : null
+    $('.ploeg', el).textContent = solo ? solo.spelers : ''
     var ol = $('ol', el)
     ol.classList.toggle('veel', rij.length > 4)
-    ol.innerHTML = rij.map(function (t) { return '<li' + (hoogst > 0 && t.punten === hoogst ? ' class="eerst"' : '') + '><span>' + veilig(t.naam) + '</span><span>' + t.punten + '</span></li>' }).join('')
+    ol.innerHTML = rij.map(function (t) { return '<li' + (hoogst > 0 && t.punten === hoogst ? ' class="eerst"' : '') + '><span>' + veilig(t.naam) + (t.spelers && t !== solo ? '<small>' + veilig(t.spelers) + '</small>' : '') + '</span><span>' + t.punten + '</span></li>' }).join('')
   }
 
   /* ── knoppen, toetsen, klikken en vegen ────────────────────────────────── */
@@ -275,12 +335,13 @@
     vorige: terug, volgende: volgende, scherm: volScherm,
     stand: function () { standOpen(true) }, sluit: function () { standOpen(false) },
     start: function () { dias[nu].klok.wissel() }, opnieuw: function () { dias[nu].klok.opnieuw() },
+    naam: function (k) { bladOpen(+k.closest('.team').dataset.i) }, gasten: function () { bladOpen(-1) }, klaar: bladDicht,
     plus: function (k) { punt(+k.closest('.team').dataset.i, 1) },
     min: function (k) { punt(+k.closest('.team').dataset.i, -1) },
     erbij: function () {
       if (teams.length >= MAX) return
       var vrij = NAMEN.filter(function (n) { return !teams.some(function (t) { return t.naam === n }) })
-      teams.push({ naam: vrij[0], punten: 0 }); bewaar(); tekenTeams()
+      teams.push({ naam: vrij[0], spelers: '', punten: 0 }); bewaar(); tekenTeams()
     },
     weg: function (k) { zeker(k, function () { teams.splice(+k.closest('.team').dataset.i, 1); bewaar(); tekenTeams() }) },
     nul: function (k) { zeker(k, function () { teams.forEach(function (t) { t.punten = 0 }); bewaar(); tekenTeams() }) }
@@ -298,7 +359,7 @@
       if (DOE[knop.dataset.doe]) DOE[knop.dataset.doe](knop)
       return
     }
-    if (!bord.hidden || e.target.closest('#bediening')) return
+    if (!bord.hidden || !blad.hidden || e.target.closest('#bediening')) return
     // naast de knop klikken mag een lopende timer niet wegduwen
     if (dias[nu].klok && dias[nu].klok.loopt()) return
     // een dubbelklik mag het antwoord niet meteen verklappen
@@ -311,7 +372,7 @@
     if (!begin || !e.isPrimary) return
     var dx = e.clientX - begin.x, dy = e.clientY - begin.y
     begin = null
-    if (!bord.hidden || Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.3) return
+    if (!bord.hidden || !blad.hidden || Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.3) return
     geveegd = Date.now()
     if (dx < 0) volgende(); else terug()
   })
@@ -319,7 +380,11 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return
-    if (e.target.matches('input')) { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); e.target.blur() } return }
+    if (!blad.hidden) {
+      if (e.isComposing) return
+      if (e.key === 'Escape' || (e.key === 'Enter' && e.target.matches('input'))) { e.preventDefault(); bladDicht() }
+      return
+    }
     var toets = e.key.length === 1 ? e.key.toLowerCase() : e.key
     if (toets === 'f') { if (!e.repeat) volScherm(); return }
     if (toets === 's') { if (!e.repeat) standOpen(bord.hidden); return }

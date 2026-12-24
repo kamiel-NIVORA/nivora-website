@@ -56,6 +56,14 @@ h1, h2, .vraag, .antwoord, .winnaar { font-weight: 600; letter-spacing: -.045em;
 .streep { position: absolute; left: 0; top: 0; width: 100%; height: 1px; background: var(--haar); transform: scaleX(0); transform-origin: 0 50% }
 .dia.nu .streep { transform: none; transition: transform 1.3s var(--uit) calc(.2s + var(--i, 0) * 90ms) }
 
+/* een naam met een potloodje: aantikken om te wijzigen */
+.naamknop { display: inline-flex; align-items: center; gap: .42em; max-width: 100%; text-align: left }
+.naamknop span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.potlood { flex: none; width: .62em; height: .62em; fill: none; stroke: var(--goud); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity .5s }
+.naamknop:hover .potlood { stroke: currentColor }
+.voet .naamknop { vertical-align: bottom; max-width: calc(100% - 2.6em); padding: 26px 26px 26px 0; margin: -26px 0 }
+body.stil .voet .potlood { opacity: 0 }
+
 /* uitleg */
 .uitleg { justify-content: space-between }
 .uitleg h2 { font-size: 132px; margin-top: 30px }
@@ -100,6 +108,9 @@ h1, h2, .vraag, .antwoord, .winnaar { font-weight: 600; letter-spacing: -.045em;
 .einde.nu.open .slot { opacity: 1; visibility: visible; transition: opacity .7s .35s }
 .winnaar { font-size: 200px; overflow-wrap: anywhere }
 .winnaar.lang { font-size: 128px }
+.ploeg { margin-top: 22px; font-size: 46px; line-height: 1.2; letter-spacing: -.02em; color: var(--zacht) }
+.ploeg:empty { display: none }
+.einde li small { margin-left: .7em; font-size: .68em; font-weight: 400; letter-spacing: -.01em; color: var(--zacht) }
 .einde ol { list-style: none }
 .einde li { display: flex; justify-content: space-between; gap: 40px; border-top: 1px solid var(--haar); padding: 22px 0; font-size: 50px; font-weight: 500; letter-spacing: -.025em; font-variant-numeric: tabular-nums }
 .einde li.eerst { color: var(--goud) }
@@ -117,7 +128,7 @@ body.stil #bediening .knoppen { opacity: 0 }
 #lijn i { display: block; height: 100%; background: var(--oker); transform: scaleX(0); transform-origin: 0 50%; transition: transform .8s var(--uit) }
 
 /* ── scorebord ─────────────────────────────────────────────────────────── */
-#stand { position: absolute; inset: 0; z-index: 5; padding: 92px var(--rand) 56px; background: var(--inkt); color: var(--papier); --haar: rgba(242, 240, 235, .2); --zacht: rgba(242, 240, 235, .66); display: flex; flex-direction: column; animation: open .45s var(--uit) }
+#stand { --goud: #D9A03A; position: absolute; inset: 0; z-index: 5; padding: 92px var(--rand) 56px; background: var(--inkt); color: var(--papier); --haar: rgba(242, 240, 235, .2); --zacht: rgba(242, 240, 235, .66); display: flex; flex-direction: column; animation: open .45s var(--uit) }
 @keyframes open { from { opacity: 0 } }
 #stand header, #stand footer { display: flex; justify-content: space-between; align-items: center }
 #stand h2 { font-size: 72px }
@@ -129,9 +140,8 @@ body.stil #bediening .knoppen { opacity: 0 }
 .team { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 6px 44px 6px; border-left: 1px solid var(--haar) }
 .team:first-child { border-left: 0; padding-left: 0 }
 .team:last-child { padding-right: 0 }
-.team input { width: 100%; font: 600 56px/1.2 var(--sans); letter-spacing: -.035em; color: inherit; background: none; border: 0; border-bottom: 1px solid transparent; border-radius: 0; padding: 8px 0; outline: 0; text-overflow: ellipsis; -webkit-user-select: text; user-select: text; cursor: text }
-.team input:hover { border-color: var(--haar) }
-.team input:focus { border-color: var(--oker) }
+.team .naamknop { width: 100%; font: 600 56px/1.2 var(--sans); letter-spacing: -.035em; padding: 8px 0 }
+.team .spelers { margin-top: 4px; font-size: 30px; line-height: 1.25; letter-spacing: -.012em; color: var(--zacht); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere }
 .punten { font-size: 440px; font-weight: 600; letter-spacing: -.065em; line-height: .86; font-variant-numeric: tabular-nums; margin-left: -.03em }
 .punten.op-kop { color: #D9A03A }
 .punten.wip { animation: wip .5s var(--uit) }
@@ -147,10 +157,35 @@ body.stil #bediening .knoppen { opacity: 0 }
 #teams[data-n="5"] .punten, #teams[data-n="6"] .punten { font-size: 180px }
 #teams[data-n="4"] .team, #teams[data-n="5"] .team, #teams[data-n="6"] .team { padding-inline: 24px }
 #teams[data-n="4"] .team:first-child, #teams[data-n="5"] .team:first-child, #teams[data-n="6"] .team:first-child { padding-left: 0 }
-#teams[data-n="4"] .team input { font-size: 44px }
-#teams[data-n="5"] .team input, #teams[data-n="6"] .team input { font-size: 34px }
+#teams[data-n="3"] .team .naamknop { font-size: 48px }
+#teams[data-n="4"] .team .naamknop { font-size: 40px }
+#teams[data-n="5"] .team .naamknop, #teams[data-n="6"] .team .naamknop { font-size: 34px }
 #teams[data-n="6"] .team { padding-inline: 18px }
-#teams[data-n="6"] .team input { font-size: 30px }
+#teams[data-n="6"] .team .naamknop { font-size: 25px }
+/* cijfers op één lijn, ook als maar één team spelers heeft */
+.team .punten { margin-top: auto; margin-bottom: 44px }
+#teams[data-n="4"] .punten, #teams[data-n="5"] .punten, #teams[data-n="6"] .punten { margin-bottom: 90px }
+#teams[data-n="4"] .spelers, #teams[data-n="5"] .spelers, #teams[data-n="6"] .spelers { font-size: 25px }
+
+/* ── blad om een naam te wijzigen, in gewone pixels en niet geschaald ───── */
+#blad { --zacht: rgba(242, 240, 235, .66); position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 10; background: var(--inkt); color: var(--papier); display: grid; grid-template-columns: 1fr auto; align-content: start; align-items: center; row-gap: clamp(18px, 3vh, 40px); padding: calc(env(safe-area-inset-top) + clamp(16px, 9vh, 120px)) max(26px, 6.25vw); animation: open .3s var(--uit) }
+#blad .mono { font-size: clamp(14px, 1.25vw, 24px); line-height: 1.3; color: var(--zacht) }
+#blad button { grid-column: 2; grid-row: 1; padding: 14px 0 14px 30px; color: #D9A03A !important }
+#blad label { grid-column: 1 / -1; display: block; min-width: 0 }
+#blad input { display: block; width: 100%; margin-top: 2px; padding: .16em 0; font: 600 clamp(26px, 4.2vw, 80px)/1.2 var(--sans); letter-spacing: -.035em; color: inherit; background: none; border: 0; border-bottom: 1px solid rgba(242, 240, 235, .3); border-radius: 0; outline: 0; caret-color: var(--oker); -webkit-user-select: text; user-select: text; cursor: text }
+#blad #spelersveld { font-size: clamp(20px, 2.4vw, 46px); font-weight: 500; letter-spacing: -.02em }
+#blad input:focus { border-color: var(--oker) }
+#blad ::selection { background: var(--oker); color: var(--inkt) }
+#blad input::placeholder { color: rgba(242, 240, 235, .3) }
+@media (max-height: 500px) and (min-width: 560px) {
+  /* gsm op zijn kant: boven het toetsenbord is maar één regel plaats */
+  #blad { grid-template-columns: 1fr 1fr auto; column-gap: 28px; padding: 10px max(26px, env(safe-area-inset-right)) 0 max(26px, env(safe-area-inset-left)) }
+  #blad h2 { display: none }
+  #blad label { grid-column: auto; grid-row: 1 }
+  #blad label:has(+ [hidden]) { grid-column: 1 / 3 }
+  #blad button { grid-column: 3 }
+  #blad input, #blad #spelersveld { font-size: 22px }
+}
 
 /* ── staand scherm (iPhone rechtop) ────────────────────────────────────── */
 .staand { --rand: 52px }
@@ -187,20 +222,27 @@ body.stil #bediening .knoppen { opacity: 0 }
 .staand #teams { grid-auto-flow: row; grid-auto-columns: auto; grid-auto-rows: minmax(0, 1fr); margin: 24px 0 }
 .staand .team, .staand .team:first-child, .staand .team:last-child { position: relative; display: grid; grid-template: "naam naam" auto "punten knoppen" 1fr / 1fr 320px; padding: 14px 0 !important; border-left: 0; border-top: 1px solid var(--haar); align-items: center }
 .staand .team > div:first-child { grid-area: naam }
-.staand .team input { font-size: 44px !important; width: 100% }
-.staand #teams:not([data-n="2"]) .team input { width: calc(100% - 170px) }
+.staand .team .naamknop { font-size: 44px !important; width: 100% }
+.staand #teams:not([data-n="2"]) .team .naamknop { width: calc(100% - 170px) }
 .staand .team .weg { position: absolute; right: 0; top: 8px; padding: 24px 0 }
-.staand .punten { grid-area: punten; font-size: 270px }
+.staand .punten { grid-area: punten; font-size: 270px; margin-block: 0 !important }
 .staand .plusmin { grid-area: knoppen; border: 1px solid var(--haar) }
 .staand #teams[data-n="3"] .punten { font-size: 190px }
 .staand #teams[data-n="4"] .punten { font-size: 130px }
 .staand #teams[data-n="5"] .punten, .staand #teams[data-n="6"] .punten { font-size: 92px }
 .staand #teams[data-n="5"] .team, .staand #teams[data-n="6"] .team { padding: 6px 0 !important }
 .staand #teams[data-n="5"] .team .weg, .staand #teams[data-n="6"] .team .weg { top: 0; padding: 18px 0 }
-.staand #teams[data-n="5"] .team input, .staand #teams[data-n="6"] .team input { padding: 4px 0; font-size: 38px !important }
+.staand #teams[data-n="5"] .team .naamknop, .staand #teams[data-n="6"] .team .naamknop { padding: 4px 0; font-size: 38px !important }
 .staand #teams[data-n="3"] .plusmin button { height: 116px }
 .staand #teams[data-n="4"] .plusmin button { height: 96px }
 .staand #teams[data-n="5"] .plusmin button, .staand #teams[data-n="6"] .plusmin button { height: 78px; font-size: 60px }
+
+.staand .team .spelers { -webkit-line-clamp: 1 }
+.staand #teams[data-n="3"]:has(.spelers) .punten { font-size: 150px }
+.staand #teams[data-n="4"] .team .spelers, .staand #teams[data-n="5"] .team .spelers, .staand #teams[data-n="6"] .team .spelers { position: absolute; left: 130px; bottom: 14px; width: 206px; margin: 0; -webkit-line-clamp: 2 }
+.staand #teams[data-n="4"] .team .spelers { left: 172px; bottom: 30px; width: 170px }
+.staand .ploeg { margin-top: 14px; font-size: 38px }
+.staand .einde li small { display: block; margin: 2px 0 0; overflow: hidden; text-overflow: ellipsis }
 
 /* iPhone op zijn kant: zelfde beeld, grotere knoppen */
 .klein { --rand: 190px } /* weg van het Dynamic Island */

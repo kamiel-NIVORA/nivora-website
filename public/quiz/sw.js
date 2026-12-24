@@ -1,11 +1,12 @@
 /* Houdt de kerstquiz bruikbaar als de wifi wegvalt, ook na herladen.
    Bereik is enkel /quiz (zie de header in vercel.json), de rest van de site
    merkt hier niets van. Netwerk eerst, anders de bewaarde versie. */
-var KAST = 'kerstquiz-1'
+// verhoog dit nummer bij elke wijziging, dan vernieuwt elk toestel zijn bewaarde versie
+var KAST = 'kerstquiz-2'
 var ALLES = ['/quiz', '/quiz/leiding', '/quiz/quiz.css', '/quiz/vragen.js', '/quiz/stippen.js', '/quiz/quiz.js', '/quiz/icon.svg', '/quiz/fonts/instrument-sans.woff2', '/quiz/fonts/geist-mono.woff2']
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(KAST).then(function (k) { return k.addAll(ALLES) }).then(function () { return self.skipWaiting() }))
+  e.waitUntil(caches.open(KAST).then(function (k) { return k.addAll(ALLES.map(function (p) { return new Request(p, { cache: 'reload' }) })) }).then(function () { return self.skipWaiting() }))
 })
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (n) {
