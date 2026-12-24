@@ -34,6 +34,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ── dia's ─────────────────────────────────────────────────────────────── */
 .dia { position: absolute; inset: 0; padding: 104px var(--rand) 150px; visibility: hidden; opacity: 0; transition: opacity .22s, visibility 0s .22s; display: flex; flex-direction: column }
+.dia:not(.nu), .dia:not(.nu) * { pointer-events: none }
 .dia.nu { visibility: visible; opacity: 1; transition: opacity .3s .12s }
 .dia .label { color: var(--goud); font-size: 28px }
 h1, h2, .vraag, .antwoord, .winnaar { font-weight: 600; letter-spacing: -.045em; line-height: .98; text-wrap: balance }
@@ -96,7 +97,7 @@ h1, h2, .vraag, .antwoord, .winnaar { font-weight: 600; letter-spacing: -.045em;
 .einde h1 { font-size: 196px; position: absolute; left: var(--rand); bottom: 160px; transition: opacity .4s }
 .einde.open h1 { opacity: 0 }
 .einde .slot { position: absolute; inset: 200px var(--rand) 150px; display: flex; flex-direction: column; justify-content: space-between; opacity: 0; visibility: hidden }
-.einde.open .slot { opacity: 1; visibility: visible; transition: opacity .7s .35s }
+.einde.nu.open .slot { opacity: 1; visibility: visible; transition: opacity .7s .35s }
 .winnaar { font-size: 200px; overflow-wrap: anywhere }
 .winnaar.lang { font-size: 128px }
 .einde ol { list-style: none }
@@ -202,6 +203,7 @@ body.stil #bediening .knoppen { opacity: 0 }
 .staand #teams[data-n="5"] .plusmin button, .staand #teams[data-n="6"] .plusmin button { height: 78px; font-size: 60px }
 
 /* iPhone op zijn kant: zelfde beeld, grotere knoppen */
+.klein { --rand: 190px } /* weg van het Dynamic Island */
 .klein #bediening .mono { font-size: 34px }
 .klein #bediening { bottom: 14px }
 .klein #bediening button { padding: 34px 0; margin-left: 60px }

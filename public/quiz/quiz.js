@@ -130,9 +130,12 @@
   function geluidKlaar() {
     var A = window.AudioContext || window.webkitAudioContext
     if (!A) return
+    // anders zwijgt een iPhone die op stil staat
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback' } catch (e) {}
     try { audio = audio || new A(); if (audio.state !== 'running') audio.resume() } catch (e) {}
   }
   function bel() {
+    geluidKlaar()
     if (!audio) return
     var t = audio.currentTime + 0.03
     ;[[784, 0], [988, 0.17], [1319, 0.34], [1319, 0.95]].forEach(function (n) {
@@ -178,6 +181,7 @@
     }
     this.pauze = function () { if (!tik) return; rest = Math.max(0, eind - Date.now()); clearInterval(tik); tik = 0; verf() }
     this.start = function () { geluidKlaar(); if (rest === 0) rest = d.timer * 1000; eind = Date.now() + rest; clearInterval(tik); tik = setInterval(loop, 100); verf() }
+    this.loopt = function () { return !!tik }
     this.wissel = function () { if (tik) this.pauze(); else this.start() }
     this.opnieuw = function () { clearInterval(tik); tik = 0; rest = d.timer * 1000; verf() }
   }
@@ -290,10 +294,13 @@
     if (knop) {
       if (knop.disabled) return
       if (e.detail > 0) knop.blur() // spatie moet daarna gewoon "volgende" blijven
+      if (knop.dataset.doe === 'volgende') { if (Date.now() - laatsteKlik < 350) return; laatsteKlik = Date.now() }
       if (DOE[knop.dataset.doe]) DOE[knop.dataset.doe](knop)
       return
     }
     if (!bord.hidden || e.target.closest('#bediening')) return
+    // naast de knop klikken mag een lopende timer niet wegduwen
+    if (dias[nu].klok && dias[nu].klok.loopt()) return
     // een dubbelklik mag het antwoord niet meteen verklappen
     if (Date.now() - laatsteKlik < 350) return
     laatsteKlik = Date.now()
@@ -324,6 +331,7 @@
       return
     }
     if ((toets === ' ' || toets === 'Enter') && e.target.closest('button')) return
+    if (toets === ' ' && dias[nu].klok && dias[nu].klok.loopt()) { e.preventDefault(); if (!e.repeat) dias[nu].klok.pauze(); return }
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].indexOf(toets) >= 0) { e.preventDefault(); if (!e.repeat) (toets === ' ' && e.shiftKey ? terug : volgende)() }
     else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].indexOf(toets) >= 0) { e.preventDefault(); if (!e.repeat) terug() }
     else if (toets === 'Home') toon(0, 0)
